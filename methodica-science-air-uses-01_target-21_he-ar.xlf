@@ -1419,7 +1419,7 @@
       </trans-unit>
       <trans-unit id="21-00-35-004">
         <source>האוויר דליל יותר, ולכן בכל נשימה נכנסים פחות חלקיקי חמצן</source>
-        <target>الهواء أكثر تخلخلًا، ولذلك يدخل مع كل نفَس عدد أقل من جسيمات الأكسجين</target>
+        <target>الهواء أقل كثافة، ولذلك يدخل مع كل نفَس عدد أقل من جسيمات الأكسجين</target>
         <note from="screen-id">21-00-35</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:457</note>
@@ -1435,7 +1435,7 @@
       </trans-unit>
       <trans-unit id="21-00-35-006">
         <source>האוויר דליל יותר, ולכן אחוז החמצן באוויר נעשה נמוך יותר</source>
-        <target>الهواء أكثر تخلخلًا، ولذلك تصبح نسبة الأكسجين في الهواء أقل</target>
+        <target>الهواء أقل كثافة، ولذلك تصبح نسبة الأكسجين في الهواء أقل</target>
         <note from="screen-id">21-00-35</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:459</note>
@@ -1483,7 +1483,7 @@
       </trans-unit>
       <trans-unit id="21-00-35-012">
         <source>גם בגובה רב, כ-21% מהאוויר הוא חמצן.&lt;br&gt;אבל האוויר דליל יותר, כלומר יש פחות חלקיקי אוויר&lt;br&gt;באותו נפח.</source>
-        <target>حتى في الارتفاعات العالية، يشكّل الأكسجين نحو ‎21% من الهواء.&lt;br&gt;لكن الهواء أكثر تخلخلًا، أي أن هناك عددًا أقل من جسيمات الهواء في الحجم نفسه.</target>
+        <target>حتى في الارتفاعات العالية، يشكّل الأكسجين حوالي ‎21% من الهواء.&lt;br&gt;لكن الهواء أقل كثافة، أي أن هناك عددًا أقل من جسيمات الهواء في الحجم نفسه.</target>
         <note from="screen-id">21-00-35</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:468</note>
@@ -1507,7 +1507,7 @@
       </trans-unit>
       <trans-unit id="21-00-37-001">
         <source>במפעל קפה רוצים לבחור גז שיעזור לשמור על טריות הקפה מבלי לייצר איתו תגובה כימית.</source>
-        <target>يريد مصنع قهوة اختيار غاز يساعد على الحفاظ على طزاجة القهوة دون أن يتفاعل معها كيميائيًا.</target>
+        <target>يريد مصنع قهوة اختيار غاز يساعد على الحفاظ على جودة القهوة ونكهتها دون أن يتفاعل معها كيميائيًا.</target>
         <note from="screen-id">21-00-37</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:478</note>
@@ -1523,7 +1523,7 @@
       </trans-unit>
       <trans-unit id="21-00-37-003">
         <source>&lt;strong&gt;התבוננו בתוצאות ונסו לחשוב מהו הגז המתאים ביותר לשמירה על טריות הקפה ללא תגובה כימית.&lt;/strong&gt;</source>
-        <target>&lt;strong&gt;تأمّلوا النتائج، وفكّروا في الغاز الأنسب للحفاظ على طزاجة القهوة دون تفاعل كيميائي.&lt;/strong&gt;</target>
+        <target>&lt;strong&gt;تأمّلوا النتائج، وفكّروا في الغاز الأنسب للحفاظ على جودة القهوة ونكهتها دون تفاعل كيميائي.&lt;/strong&gt;</target>
         <note from="screen-id">21-00-37</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:478</note>
@@ -1659,7 +1659,7 @@
       </trans-unit>
       <trans-unit id="21-00-37-020">
         <source>גז זה הוא חנקן, שכמעט אינו מגיב במגע עם מזון&lt;br&gt;ולכן משתמשים בו לשמירה על טריות מזון באריזות.</source>
-        <target>هذا الغاز هو النيتروجين، وهو لا يكاد يتفاعل عند ملامسة الطعام، ولذلك يُستخدم للحفاظ على طزاجة الطعام في العبوات.</target>
+        <target>هذا الغاز هو النيتروجين، وهو لا يكاد يتفاعل عند ملامسة الطعام، ولذلك يُستخدم للحفاظ على جودة الطعام في العبوات.</target>
         <note from="screen-id">21-00-37</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:496</note>
@@ -3419,7 +3419,7 @@
       </trans-unit>
       <trans-unit id="21-00-60-005">
         <source>בגובה רב האוויר דליל יותר, ולכן בכל נשימה נכנס פחות חמצן</source>
-        <target>يكون الهواء أكثر تخلخلًا في الارتفاعات العالية، ولذلك يدخل أكسجين أقل في كل نفَس</target>
+        <target>يكون الهواء أقل كثافة في الارتفاعات العالية، ولذلك يدخل عدد أقل من جسيمات الأكسجين في كل نفَس</target>
         <note from="screen-id">21-00-60</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:846</note>
@@ -3459,7 +3459,7 @@
       </trans-unit>
       <trans-unit id="21-00-60-010">
         <source>בגובה רב האוויר דליל יותר, ולכן, בכל נשימה נכנסים&lt;br&gt;לגוף פחות חלקיקי אוויר ופחות חמצן לריאות.</source>
-        <target>يكون الهواء أكثر تخلخلًا في الارتفاعات العالية، ولذلك يدخل الجسم في كل نفَس عدد أقل من جسيمات الهواء، ويصل إلى الرئتين أكسجين أقل.</target>
+        <target>يكون الهواء أقل كثافة في الارتفاعات العالية، ولذلك يدخل الجسم في كل نفَس عدد أقل من جسيمات الهواء، ويصل إلى الرئتين عدد أقل من جسيمات الأكسجين.</target>
         <note from="screen-id">21-00-60</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:854</note>
@@ -3603,7 +3603,7 @@
       </trans-unit>
       <trans-unit id="21-00-62-006">
         <source>ההשערה הופרכה: אחוז החמצן נשאר קבוע, אך האוויר נעשה&lt;br&gt;דליל יותר ולכן בכל נשימה יש פחות חמצן</source>
-        <target>دُحضت الفرضية: تبقى نسبة الأكسجين ثابتة، لكن الهواء&lt;br&gt;يصبح أكثر تخلخلًا، ولذلك يكون في كل نفَس أكسجين أقل</target>
+        <target>دُحضت الفرضية: تبقى نسبة الأكسجين ثابتة. لكن الهواء&lt;br&gt;يصبح أقل كثافة، ولذلك يدخل في كل نفَس عدد أقل من جسيمات الأكسجين</target>
         <note from="screen-id">21-00-62</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:893</note>
@@ -3635,7 +3635,7 @@
       </trans-unit>
       <trans-unit id="21-00-62-010">
         <source>ההשערה הופרכה - הנתונים לא תמכו בה.&lt;br&gt;אחוז החמצן נשאר קבוע גם כשעולים בגובה. מה שכן&lt;br&gt;משתנה הוא צפיפות האוויר: האוויר נעשה דליל יותר,&lt;br&gt;ולכן בכל נשימה יש פחות חמצן.</source>
-        <target>دُحضت الفرضية: لم تدعمها المعطيات.&lt;br&gt;تبقى نسبة الأكسجين ثابتة حتى عند الارتفاع إلى أعلى. أمّا ما يتغيّر فهو كثافة الهواء: يصبح الهواء أكثر تخلخلًا، ولذلك يكون في كل نفَس أكسجين أقل.</target>
+        <target>دُحضت الفرضية: لم تدعمها المعطيات.&lt;br&gt;تبقى نسبة الأكسجين ثابتة حتى عند الارتفاع إلى أعلى. أمّا ما يتغيّر فهو كثافة الهواء: يصبح الهواء أقل كثافة، ولذلك يدخل في كل نفَس عدد أقل من جسيمات الأكسجين.</target>
         <note from="screen-id">21-00-62</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:901</note>
@@ -5131,21 +5131,21 @@
       </trans-unit>
       <trans-unit id="21-01-06-003">
         <source>&lt;strong&gt;הפתרון הוא לבצע 3 בדיקות פשוטות:&lt;/strong&gt;</source>
-        <target>&lt;strong&gt;الحلّ هو إجراء 3 اختبارات بسيطة:&lt;/strong&gt;</target>
+        <target>&lt;strong&gt;الطريقة هي إجراء 3 اختبارات بسيطة:&lt;/strong&gt;</target>
         <note from="screen-id">21-01-06</note>
         <note from="element-role">body-text</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html:181</note>
       </trans-unit>
       <trans-unit id="21-01-06-004">
         <source>&lt;span&gt;1.&lt;/span&gt; קירוב קיסם עם להבה לגז&lt;br&gt;&lt;span&gt;2.&lt;/span&gt; שפיכת מי סיד לתוך הגז&lt;br&gt;&lt;span&gt;3.&lt;/span&gt; קירוב קיסם שזה עתה נכבה לגז</source>
-        <target>&lt;span&gt;1.&lt;/span&gt; تقريب عود خشبي مشتعل من الغاز&lt;br&gt;&lt;span&gt;2.&lt;/span&gt; سكب ماء الجير في الغاز&lt;br&gt;&lt;span&gt;3.&lt;/span&gt; تقريب عود خشبي أُطفئ للتو من الغاز</target>
+        <target>&lt;span&gt;1.&lt;/span&gt; تقريب عود خشبي مشتعل من الغاز&lt;br&gt;&lt;span&gt;2.&lt;/span&gt; إضافة ماء الجير إلى الغاز&lt;br&gt;&lt;span&gt;3.&lt;/span&gt; تقريب عود خشبي أُطفئ للتو من الغاز</target>
         <note from="screen-id">21-01-06</note>
         <note from="element-role">body-text</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html</note>
       </trans-unit>
       <trans-unit id="21-01-06-005">
         <source>כל גז יביא לתגובה אחרת, וכך ניתן לזהות אותו.</source>
-        <target>يُحدث كل غاز تفاعلًا مختلفًا، وبذلك يمكن التعرّف عليه.</target>
+        <target>يتفاعل كل غاز بطريقة مختلفة، وبذلك يمكن التعرّف عليه.</target>
         <note from="screen-id">21-01-06</note>
         <note from="element-role">body-text</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html:183</note>
@@ -5550,21 +5550,21 @@
       </trans-unit>
       <trans-unit id="21-01-16-001">
         <source>אז מה קרה במערה?</source>
-        <target>إذن، ماذا حدث في المغارة؟</target>
+        <target>إذًا، ماذا حدث في المغارة؟</target>
         <note from="screen-id">21-01-16</note>
         <note from="element-role">main-heading</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html:275</note>
       </trans-unit>
       <trans-unit id="21-01-16-002">
         <source>&lt;strong&gt;הבדיקות גילו הבדל חשוב:&lt;/strong&gt;&lt;br&gt;סמוך לקרקע נמצא ריכוז גבוה של פחמן דו-חמצני&lt;br&gt;ומעט חמצן, לעומת אזורים גבוהים יותר במערה&lt;br&gt;ומחוצה לה.</source>
-        <target>&lt;strong&gt;كشفت الاختبارات فرقًا مهمًا:&lt;/strong&gt;&lt;br&gt;وُجد قرب الأرض تركيز مرتفع من ثاني أكسيد الكربون&lt;br&gt;وقليل من الأكسجين، مقارنةً بالمناطق الأعلى في المغارة&lt;br&gt;وخارجها.</target>
+        <target>&lt;strong&gt;كشفت الاختبارات فرقًا مهمًا:&lt;/strong&gt;&lt;br&gt;وُجد قرب الأرض تركيز مرتفع من ثاني أكسيد الكربون&lt;br&gt;وتركيز منخفض من الأكسجين، مقارنةً بالمناطق الأعلى&lt;br&gt;في المغارة وخارجها.</target>
         <note from="screen-id">21-01-16</note>
         <note from="element-role">body-text</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html:284</note>
       </trans-unit>
       <trans-unit id="21-01-16-003">
         <source>&lt;strong&gt;למה דווקא שם?&lt;/strong&gt;&lt;br&gt;פחמן דו-חמצני צפוף יותר מהאוויר. לכן, במקומות&lt;br&gt;שבהם האוויר כמעט אינו מתחלף, פחמן דו-חמצני עשוי&lt;br&gt;להצטבר באזורים הנמוכים.</source>
-        <target>&lt;strong&gt;لماذا هناك بالذات؟&lt;/strong&gt;&lt;br&gt;ثاني أكسيد الكربون أكثف من الهواء، لذلك قد يتراكم&lt;br&gt;في المناطق المنخفضة من الأماكن&lt;br&gt;التي لا يكاد الهواء يتجدّد فيها.</target>
+        <target>&lt;strong&gt;لماذا هناك بالذات؟&lt;/strong&gt;&lt;br&gt;ثاني أكسيد الكربون أكثف من الهواء، لذلك قد يتراكم&lt;br&gt;في المناطق المنخفضة التي لا يكاد&lt;br&gt;الهواء يتجدّد فيها.</target>
         <note from="screen-id">21-01-16</note>
         <note from="element-role">body-text</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html</note>
@@ -5690,14 +5690,14 @@
       </trans-unit>
       <trans-unit id="21-01-18-001">
         <source>האוויר נעשה דליל יותר</source>
-        <target>يصبح الهواء أكثر تخلخلًا</target>
+        <target>يصبح الهواء أقل كثافة</target>
         <note from="screen-id">21-01-18</note>
         <note from="element-role">main-heading</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html:325</note>
       </trans-unit>
       <trans-unit id="21-01-18-002">
         <source>ככל שעולים בגובה, באותו נפח של אוויר, יש פחות&lt;br&gt;חלקיקים מכל אחד מהגזים שמרכיבים את האוויר.</source>
-        <target>كلما ارتفعنا إلى أعلى، قلّ في الحجم نفسه من الهواء&lt;br&gt;عدد جسيمات كل غاز من الغازات المكوِّنة له.</target>
+        <target>كلما ارتفعنا إلى أعلى، قلّ عدد جسيمات كل غاز مكوِّن للهواء&lt;br&gt;في الحجم نفسه.</target>
         <note from="screen-id">21-01-18</note>
         <note from="element-role">body-text</note>
         <note from="source-location">methodica-science-air-uses-01-01/index.html:326</note>
