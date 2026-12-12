@@ -467,7 +467,7 @@
       </trans-unit>
       <trans-unit id="21-00-24-001">
         <source>לפניכם תרשים עוגה של הרכב האוויר: פלח גדול (כ-78%), פלח בינוני (כ-21%)&lt;br&gt;ופלח זעיר (כ-1% - ובתוכו ארגון ופחמן דו-חמצני).</source>
-        <target>أمامكم مخطط دائري لتركيب الهواء: قطاع كبير (نحو ‎78%)، قطاع متوسط (نحو ‎21%)&lt;br&gt;وقطاع صغير جدًا (نحو ‎1%، وفيه الأرغون وثاني أكسيد الكربون).</target>
+        <target>أمامكم مخطط دائري لتركيب الهواء: قطاع كبير (نحو ‎78%)، وقطاع متوسط (نحو ‎21%)،&lt;br&gt;وقطاع صغير جدًا (نحو ‎1%، وفيه الأرغون وثاني أكسيد الكربون).</target>
         <note from="screen-id">21-00-24</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:254</note>
@@ -859,7 +859,7 @@
       </trans-unit>
       <trans-unit id="21-00-28-002">
         <source>&lt;strong&gt;א. איזה גז להערכתכם מתיז המטף?&lt;/strong&gt;</source>
-        <target>&lt;strong&gt;أ. أيّ غاز برأيكم تنفثه الطفّاية؟&lt;/strong&gt;</target>
+        <target>&lt;strong&gt;أ. أيّ غاز برأيكم ترشّه الطفّاية؟&lt;/strong&gt;</target>
         <note from="screen-id">21-00-28</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:329</note>
@@ -2627,7 +2627,7 @@
       </trans-unit>
       <trans-unit id="21-00-50-004">
         <source>להבה בפתח המכל: נשמע קול נפץ קטן.</source>
-        <target>لهب عند فوهة الأسطوانة: سُمع صوت فرقعة صغير.</target>
+        <target>لهب عند فوهة الأسطوانة: يُسمع صوت فرقعة صغير.</target>
         <note from="screen-id">21-00-50</note>
         <note from="element-role">body-text</note>
         <note from="source-location">unit-js/questions.js:703</note>
