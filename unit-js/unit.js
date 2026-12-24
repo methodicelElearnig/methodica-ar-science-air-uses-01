@@ -15,7 +15,7 @@ const TOTAL_SCREENS = 63;
    its white ground with tools/cut_neutral_ground.py). No character-choice screen. */
 const CHARACTER_IDS = ['character-smart'];
 const DEFAULT_CHARACTER = 'character-smart';
-const CHARACTER_STORAGE_KEY = 'airuses01_selectedCharacter';
+const CHARACTER_STORAGE_KEY = 'airuses01_ar_selectedCharacter';
 
 /* Poses the producer supplied. A pose the deck asks for and the drop lacks
    walks POSE_FALLBACK to `standing` - delete an entry when its asset arrives. */
