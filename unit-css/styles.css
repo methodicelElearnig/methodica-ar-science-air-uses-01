@@ -6324,3 +6324,12 @@ body:has(.screen.active:is([data-flag="high"], :has(.fio-stage, .applet-bleed)))
 /* S55: a card placed in its slot has 302px of text width (✓/✗ mark on the right); at 20px with the Hebrew line
    breaks it ran to 3 lines out of the 67px bar. Breaks removed, 18px, 2 lines fit. */
 #app .au-pq-55 .dnd-token, #app .au-pq-55 .dnd-bank .dnd-token, #app .au-pq-55 .dnd-zone .dnd-token.is-placed { font-size: 18px; line-height: 1.2; }
+/* S15 sample cards (24.12.26): the select ran 50px out of its card. Wider cards, the select fills what is left */
+#app .au-samples { gap: 24px; }
+#app .au-sample { width: 384px; box-sizing: border-box; }
+#app .au-sample-pick .ddx { flex: 1 1 0; width: auto !important; min-width: 0; }
+#app .au-sample-pick .ddx-btn.correct .ddx-chev, #app .au-sample-pick .ddx-btn.wrong .ddx-chev { display: none; }
+/* S50 report cards (24.12.26): the first card has five lines and touched the frame */
+#app .au-report { height: 174px; }
+/* S25 (24.12.26): «ثاني أكسيد الكربون» ran under the check mark in the header zone */
+#app .au-pq-dnd .dnd-zone .dnd-token { font-size: 20px; }
