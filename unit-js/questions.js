@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-science-air-uses-01 - question configs (SCIENCE, האוויר)
+   methodica-ar-science-air-uses-01 - question configs (SCIENCE, האוויר)
    ONE array for the whole unit; each component builds only its own range
    (window.PART_CONFIG in script.js). Copy, keys and feedback come from
    docs/forensics/slides-*.md - read from the deck XML + render, not inferred.

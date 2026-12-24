@@ -1,4 +1,4 @@
-/* ═══════════════════ resume-flow - methodica-science-air-uses-01 ═══════════════════
+/* ═══════════════════ resume-flow - methodica-ar-science-air-uses-01 ═══════════════════
    NOT DEPLOYED. Across a reload (a second boot carrying the first one's sessionStorage, where the
    stub keeps the state document and the statement log): what every kind of stateful screen SHOWS
    before and after - pending picks, the first-wrong look (single, the S30 points, multi, dropdown,
@@ -143,11 +143,11 @@ const place = (n, t, z) => `quizDndPick(${n}, ${t}); quizDndDrop(${n}, ${z});`;
     R.ok('scratch-all', 'S13 המשך open after the reload', b.val('document.getElementById("s13-continue").disabled') === false);
   });
   /* a relaunch is a new tab: the page's own sessionStorage flag is gone, only the document can open the gate */
-  await scenario('v46', '05', `goTo(46); __drive.solve(46,'right'); auV46Done(); sessionStorage.removeItem('au-v46-seen');`, async (b) => {
+  await scenario('v46', '05', `goTo(46); __drive.solve(46,'right'); auV46Done(); sessionStorage.removeItem('au-ar-v46-seen');`, async (b) => {
     R.ok('v46', 'the film counts as watched: S46 המשך open', b.val('auV46Seen') === true && b.val('document.getElementById("q46-check").disabled') === false);
   });
   /* MOE 08.12.26 (13741455249): the locked המשך says why, on a right and on a wrong final answer */
-  for (const plan of ['right', 'wrong']) await scenario('v46-gate', '05', `sessionStorage.removeItem('au-v46-seen'); goTo(46); __drive.solve(46,'${plan}');`, async (b) => {
+  for (const plan of ['right', 'wrong']) await scenario('v46-gate', '05', `sessionStorage.removeItem('au-ar-v46-seen'); goTo(46); __drive.solve(46,'${plan}');`, async (b) => {
     R.ok('v46-gate', plan + ': המשך shut before the film', b.val('document.getElementById("q46-check").disabled') === true);
     R.ok('v46-gate', plan + ': the feedback says to watch it to the end', b.val('document.getElementById("q46-feedbox").textContent').includes('للمتابعة، يجب مشاهدة الفيديو حتى نهايته.'));
   });

@@ -1,4 +1,4 @@
-/* ═══════════════════ the scripted learner - methodica-science-air-uses-01 ═══════════════════
+/* ═══════════════════ the scripted learner - methodica-ar-science-air-uses-01 ═══════════════════
    NOT DEPLOYED. Injected into a booted page (harness.js exec) as a string. It answers through the
    page's OWN handlers only (quizSelect, the dropdown <select>s + their change event, quizDndPick /
    quizDndDrop, quizCheck) and moves on with each screen's own forward control, so the platform

@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-science-air-uses-01-02 - רכיב 3 מתוך 7 · זמן תרגול #2 · שקופיות 41-48
+   methodica-ar-science-air-uses-01-02 - רכיב 3 מתוך 7 · זמן תרגול #2 · שקופיות 41-48
 
    CONFIGURATION ONLY. Every behaviour is shared in ../unit-js/.
    The split follows the deck's own "רכיב N" marker slides (2, 31, 40, 49,
@@ -8,18 +8,18 @@
    ═══════════════════════════════════════════════════════════════════ */
 /* next/prev are folder paths; engine.js appends index.html.
    start/end = KICKOFF.md screen map (63 screens, 0-62). */
-window.PART_CONFIG = { start: 31, end: 38, next: "../methodica-science-air-uses-01-04/", prev: "../methodica-science-air-uses-01-02/" };
+window.PART_CONFIG = { start: 31, end: 38, next: "../methodica-ar-science-air-uses-01-04/", prev: "../methodica-ar-science-air-uses-01-02/" };
 
-var COMPONENT_SLUG = 'methodica-science-air-uses-01-03';
+var COMPONENT_SLUG = 'methodica-ar-science-air-uses-01-03';
 var COMPONENT_ID = 3;
 
 /* ═══════════════════ xAPI (720) - this component's configuration ═══════════════════ */
 
-var XAPI_COMP_SLUG     = 'methodica-science-air-uses-01-03';
+var XAPI_COMP_SLUG     = 'methodica-ar-science-air-uses-01-03';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
-var XAPI_METADATA_FILE = '../metadata/methodica-science-air-uses-01-03.json?v=2026122201';   // ?v= = the pages' (guide §9)
+var XAPI_METADATA_FILE = '../metadata/methodica-ar-science-air-uses-01-03.json?v=2026122401ar';   // ?v= = the pages' (guide §9)
 
-/* ═══════════════════ the catalogue map (metadata/methodica-science-air-uses-01-03.json) ═══════════════════
+/* ═══════════════════ the catalogue map (metadata/methodica-ar-science-air-uses-01-03.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never
    const/let: the shared layer reads these through typeof guards. docs-and-tools/CATALOGUE-MAP.md;
    _test/verify-metadata.js holds every entry against the catalogue. */

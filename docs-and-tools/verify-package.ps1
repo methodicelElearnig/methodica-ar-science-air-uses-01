@@ -5,7 +5,7 @@
     tree, byte for byte, and carries no secret or development file.
 
 .DESCRIPTION
-    (Copied 2026-11-29 to methodica-science-air-uses-01 from methodica-science-temp-volume-01, unchanged; before that
+    (Copied 2026-11-29 to methodica-ar-science-air-uses-01 from methodica-science-temp-volume-01, unchanged; before that
     copied 2026-11-26 to methodica-science-temp-volume-01 from methodica-science-character-materials-02,
     unchanged; what ships is package-allowlist.ps1.)
 

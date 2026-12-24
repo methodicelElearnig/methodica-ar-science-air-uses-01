@@ -1,4 +1,4 @@
-/* ═══════════════════ mutations - methodica-science-air-uses-01 ═══════════════════
+/* ═══════════════════ mutations - methodica-ar-science-air-uses-01 ═══════════════════
    NOT DEPLOYED. Negative tests (ADDING-REPORTING-AND-RESUME §10.4): each mutation breaks ONE thing
    in the real source, runs the suite that should notice, and requires it to FAIL with the expected
    tag. Every file is restored byte for byte afterwards (also on a crash). The runner is
@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
-const C1 = 'methodica-science-air-uses-01-';
+const C1 = 'methodica-ar-science-air-uses-01-';
 const group = process.argv[2] || '';
 
 const REPORTING = [
@@ -20,7 +20,7 @@ const REPORTING = [
   { name: 'the quizCheck hook removed', file: 'unit-js/quiz-engine.js',
     from: "    try { onQuizAnswered(screen, q, st, correct); }", to: "    try { void 0; }",
     run: ['verify-report.js', 'walk'], env: { COMPS: '05' }, expect: '[05:right]' },
-  { name: 'S15 tagged matching again', file: 'metadata/methodica-science-air-uses-01-01.json',
+  { name: 'S15 tagged matching again', file: 'metadata/methodica-ar-science-air-uses-01-01.json',
     from: '"questionType": "performance",\n          "questionText": "نعود إلى اللغز', to: '"questionType": "matching",\n          "questionText": "نعود إلى اللغز',
     run: ['verify-metadata.js'], expect: 'a dropdown question is performance' },
   { name: 'performance steps in the wrong order (the gas lab)', file: 'unit-js/70-platform.js',
@@ -78,7 +78,7 @@ const REPORTING = [
     from: "function _copy(o)", to: "function quizCheck() {}\nfunction _copy(o)",
     run: ['verify-report.js', 'names'], expect: '[names]' },
   { name: 'the component id drifts from the metadata', file: C1 + '04/script.js',
-    from: "var XAPI_COMP_SLUG     = 'methodica-science-air-uses-01-04';", to: "var XAPI_COMP_SLUG     = 'methodica-air-uses-01-04';",
+    from: "var XAPI_COMP_SLUG     = 'methodica-ar-science-air-uses-01-04';", to: "var XAPI_COMP_SLUG     = 'methodica-air-uses-01-04';",
     run: ['verify-metadata.js'], expect: 'FAIL' },
 ];
 const RESUME = [
