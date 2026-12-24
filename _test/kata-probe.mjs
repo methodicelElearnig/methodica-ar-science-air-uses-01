@@ -32,11 +32,12 @@ const COMP = hdr('comp'), STUDENT = hdr('student'), EXPECT = hdr('expect').split
 if (!COMP || !STUDENT) { console.error('steps need "# comp" and "# student"'); process.exit(2); }
 const steps = lines.filter(l => l.trim() && !l.startsWith('#'));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const TOOL = 'C:/Users/Vadim/OneDrive - methodic.co.il/Projects_ACTIVE/MOE/720/2026/Tools/full-kata-link/New-KataLaunchLinks.ps1';
+const TOOL = process.env.M720_LINK_TOOL, KEYFILE = process.env.M720_KATA_KEYFILE;   /* 24.12.26: paths from the environment, not one computer's */
+if (!TOOL) { console.error('set M720_LINK_TOOL to New-KataLaunchLinks.ps1'); process.exit(2); }
 
 // fresh link
 const csv = join(mkdtempSync(join(tmpdir(), 'lr-')), 'links.csv');
-execFileSync('pwsh', ['-NoProfile', '-File', TOOL, '-ComponentId', COMP, '-StudentId', STUDENT, '-OutFile', csv], { stdio: 'ignore' });
+execFileSync('pwsh', ['-NoProfile', '-File', TOOL, '-ComponentId', COMP, '-StudentId', STUDENT, '-OutFile', csv, ...(KEYFILE ? ['-KeyFile', KEYFILE] : [])], { stdio: 'ignore' });
 const row = readFileSync(csv, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)[1] || '';
 const URL_ = (row.match(/"(https:[^"]*slxapi[^"]*)"/) || [])[1];
 if (!URL_) { console.error('no launch link: ' + row); process.exit(2); }
@@ -44,15 +45,18 @@ if (!URL_) { console.error('no launch link: ' + row); process.exit(2); }
 const PORT = 9300 + Math.floor(Math.random() * 600);
 const chrome = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', ['--headless=new', '--mute-audio',
   '--autoplay-policy=no-user-gesture-required', `--remote-debugging-port=${PORT}`,
-  `--user-data-dir=${mkdtempSync(join(tmpdir(), 'lrc-'))}`, '--window-size=1280,720', 'about:blank'], { stdio: 'ignore' });
+  `--user-data-dir=${mkdtempSync(join(tmpdir(), 'lrc-'))}`, '--window-size=1280,720',
+  /* 24.12.26: the CDN's IPv6 addresses reset about 40 % of the connections from one computer; M720_HOST_RULES pins IPv4 */
+  ...(process.env.M720_HOST_RULES ? ['--host-resolver-rules=' + process.env.M720_HOST_RULES] : []), 'about:blank'], { stdio: 'ignore' });
 let v; for (let i = 0; i < 60 && !v; i++) { await sleep(250); try { v = await (await fetch(`http://127.0.0.1:${PORT}/json/new?about:blank`, { method: 'PUT' })).json(); } catch {} }
 const ws = new WebSocket(v.webSocketDebuggerUrl); await new Promise(r => ws.onopen = r);
-let id = 0; const pend = new Map(); const net = new Map(); const order = []; const logs = []; let all = new Map(); let t0 = Date.now();
+let id = 0; const pend = new Map(); const net = new Map(); const order = []; const logs = []; let all = new Map(); let t0 = Date.now(); const netFailed = [];
 ws.onmessage = e => { const m = JSON.parse(e.data), p = m.params;
   if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); return; }
   if (m.method === 'Runtime.consoleAPICalled') logs.push({ type: p.type, text: p.args.map(a => a.value ?? a.description).join(' ') });
   if (m.method === 'Runtime.exceptionThrown') logs.push({ type: 'exception', text: p.exceptionDetails.exception?.description || p.exceptionDetails.text });
   if (m.method === 'Network.requestWillBeSent') { all.set(p.requestId, { url: p.request.url, type: p.type, t: Date.now() - t0, end: null }); }
+  if (m.method === 'Network.loadingFailed' && all.has(p.requestId) && !p.canceled) netFailed.push(p.errorText + ' ' + all.get(p.requestId).url.split('?')[0]);
   if (m.method === 'Network.loadingFinished' && all.has(p.requestId)) all.get(p.requestId).end = Date.now() - t0;
   if (m.method === 'Network.requestWillBeSent' && /kata\.cet\.ac\.il\/api\/v1\/xapi\//.test(p.request.url) && p.request.method !== 'OPTIONS') {
     net.set(p.requestId, { url: p.request.url, method: p.request.method, body: p.request.postData, hasBody: p.request.hasPostData, status: null, done: false }); order.push(p.requestId); }
@@ -69,7 +73,8 @@ if (SLOW) await send('Network.emulateNetworkConditions', { offline: false, laten
 
 async function open(suffix = '') {
   all = new Map(); t0 = Date.now();
-  await send('Page.navigate', { url: URL_ + suffix });
+  /* 24.12.26: a connection reset on the page itself is this computer's network, not the unit - try again and note it */
+  for (let k = 0; k < 5; k++) { const nav = await send('Page.navigate', { url: URL_ + suffix }); const er = nav.result && nav.result.errorText; if (!er) break; notes.push('navigation retried: ' + er); await sleep(2000); all = new Map(); t0 = Date.now(); }
   let cover = null, scr = null;
   for (let i = 0; i < 1200; i++) { await sleep(100);
     try {
@@ -152,12 +157,13 @@ const res = comp[0] && comp[0].result;
 // a teaching part's completed may carry success without a score
 const got = res ? `${res.success}` + (res.score ? ` ${Math.round(res.score.scaled * 1000) / 1000}` : '') : 'none';
 if (EXPECT[0] && EXPECT[0] !== 'none' && got !== EXPECT.join(' ')) problems.push(`component completed ${got}, expected ${EXPECT.join(' ')}`);
+if (netFailed.length) notes.push('requests lost on the network: ' + netFailed.join(' | ').slice(0, 600));
 const errs = logs.filter(l => l.type === 'exception' || (l.type === 'error') || (/\[xAPI\]|\[resume\]/.test(l.text) && l.type === 'warning'));
 if (errs.length) problems.push(errs.length + ' console error(s): ' + errs.slice(0, 3).map(e => e.text.slice(0, 120)).join(' || '));
 console.log(`  component completed: ${got} · ${st.length} statements, ${bad.length} not accepted`);
 if (ARABIC) console.log(`  Hebrew on the page: ${hebrew.size}` + [...hebrew.values()].slice(0, 5).map(h => `\n    «${h.text.slice(0, 60)}» ${h.where}`).join(''));
 console.log(problems.length ? '  RESULT FAIL\n' + problems.map(p => '    ' + p).join('\n') : '  RESULT PASS');
-if (outFile) writeFileSync(outFile, JSON.stringify({ steps: stepsFile, student: STUDENT, comp: COMP, registration: (row.match(/"([0-9a-f-]{36})"/) || [])[1], when: new Date().toISOString(), statements: st, notes, problems, logs: errs, hebrew: ARABIC ? [...hebrew.values()] : undefined }, null, 1));
+if (outFile) writeFileSync(outFile, JSON.stringify({ steps: stepsFile, student: STUDENT, comp: COMP, registration: (row.match(/"([0-9a-f-]{36})"/) || [])[1], when: new Date().toISOString(), statements: st, notes, problems, netFailed, hebrewCount: hebrew.size, logs: errs, hebrew: ARABIC ? [...hebrew.values()] : undefined }, null, 1));
 ws.close();
 try { execFileSync('taskkill', ['/T', '/F', '/PID', String(chrome.pid)], { stdio: 'ignore' }); } catch { chrome.kill(); }
 process.exit(problems.length ? 1 : 0);
