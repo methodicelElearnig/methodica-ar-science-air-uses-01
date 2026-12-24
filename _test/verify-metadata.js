@@ -1,4 +1,4 @@
-/* ═══════════════════ verify-metadata - methodica-science-air-uses-01 ═══════════════════
+/* ═══════════════════ verify-metadata - methodica-ar-science-air-uses-01 ═══════════════════
    NOT DEPLOYED. The catalogue contract and the code's map onto it, per component (each page booted
    through harness.js so QUESTIONS and the script.js maps are the real ones). Copied from
    methodica-science-temp-volume-01 (2026-11-29) and re-derived for this unit's question types:

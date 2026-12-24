@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-science-air-uses-01-02 - רכיב 6 מתוך 7 · שאלת הערכה · שקופיות 64-69
+   methodica-ar-science-air-uses-01-04 - רכיב 4 מתוך 7 · פעילות בכיתה · שקופיות 50-51
 
    CONFIGURATION ONLY. Every behaviour is shared in ../unit-js/.
    The split follows the deck's own "רכיב N" marker slides (2, 31, 40, 49,
@@ -8,18 +8,18 @@
    ═══════════════════════════════════════════════════════════════════ */
 /* next/prev are folder paths; engine.js appends index.html.
    start/end = KICKOFF.md screen map (63 screens, 0-62). */
-window.PART_CONFIG = { start: 51, end: 56, next: "../methodica-science-air-uses-01-07/", prev: "../methodica-science-air-uses-01-05/" };
+window.PART_CONFIG = { start: 39, end: 40, next: "../methodica-ar-science-air-uses-01-05/", prev: "../methodica-ar-science-air-uses-01-03/" };
 
-var COMPONENT_SLUG = 'methodica-science-air-uses-01-06';
-var COMPONENT_ID = 6;
+var COMPONENT_SLUG = 'methodica-ar-science-air-uses-01-04';
+var COMPONENT_ID = 4;
 
 /* ═══════════════════ xAPI (720) - this component's configuration ═══════════════════ */
 
-var XAPI_COMP_SLUG     = 'methodica-science-air-uses-01-06';
+var XAPI_COMP_SLUG     = 'methodica-ar-science-air-uses-01-04';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
-var XAPI_METADATA_FILE = '../metadata/methodica-science-air-uses-01-06.json?v=2026122201';   // ?v= = the pages' (guide §9)
+var XAPI_METADATA_FILE = '../metadata/methodica-ar-science-air-uses-01-04.json?v=2026122401ar';   // ?v= = the pages' (guide §9)
 
-/* ═══════════════════ the catalogue map (metadata/methodica-science-air-uses-01-06.json) ═══════════════════
+/* ═══════════════════ the catalogue map (metadata/methodica-ar-science-air-uses-01-04.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never
    const/let: the shared layer reads these through typeof guards. docs-and-tools/CATALOGUE-MAP.md;
    _test/verify-metadata.js holds every entry against the catalogue. */
@@ -28,29 +28,14 @@ var XAPI_METADATA_FILE = '../metadata/methodica-science-air-uses-01-06.json?v=20
    numbering), from the catalogue's own informationToBot screen maps. A component's opening belongs
    to its first item. */
 var SCREEN_TO_SUBCONTENT = {
-  51: ['001', 1],       // opening: 4 parts, 3 right
-  52: ['001', 2],       // the story
-  53: ['001', 3],       // part a
-  54: ['001', 4],       // part b
-  55: ['001', 5],       // part c
-  56: ['001', 6]        // part d - סיימתי
+  39: ['001', 1],       // opening
+  40: ['001', 2]        // the notebook task
 };
 
 /* engine question screen (QUESTIONS) -> [item, question key]. */
-var XAPI_QMAP = {
-  53: ['001', 'q1'],      // choice
-  54: ['001', 'q2'],      // sequencing - the cards in slot order
-  55: ['001', 'q3'],      // matching - labelled slots
-  56: ['001', 'q4']       // choice
-};
+var XAPI_QMAP = {};
 
 /* the items that ask a graded question */
-var XAPI_EVAL_ITEMS = { '001': 1 };
+var XAPI_EVAL_ITEMS = {};
 
-var XAPI_DND = {
-  54: { order: true },
-  55: { tokens: 'target', zones: [0, 1, 2] }
-};
-
-/* s51: "יש בה 4 סעיפים. עליכם להצליח ב-3 לפחות." */
-var PART_PASS = { need: 3, sets: [['001/q1'], ['001/q2'], ['001/q3'], ['001/q4']] };
+/* No question: success true, no score. */

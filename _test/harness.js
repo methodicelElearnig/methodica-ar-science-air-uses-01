@@ -1,4 +1,4 @@
-/* ═══════════════════ shared jsdom harness for methodica-science-air-uses-01 ═══════════════════
+/* ═══════════════════ shared jsdom harness for methodica-ar-science-air-uses-01 ═══════════════════
    NOT DEPLOYED. Dev tooling only. Used by every suite in this folder that boots a page.
    Copied from methodica-science-temp-volume-01/_test/harness.js (2026-11-29), which came from
    methodica-science-character-materials-02/_test/harness.js (2026-11-26; that one from
@@ -24,7 +24,7 @@ const { JSDOM } = jsdom;
 
 /* argv[2] belongs to the suites (a component filter), so the root is this folder's parent, always */
 const BASE = path.join(__dirname, '..');
-const UNIT = 'methodica-science-air-uses-01';
+const UNIT = 'methodica-ar-science-air-uses-01';
 const COMPONENTS = ['01', '02', '03', '04', '05', '06', '07'];
 const PART_DIR = c => UNIT + '-' + c;
 const RANGE = { '01': [0, 22], '02': [23, 30], '03': [31, 38], '04': [39, 40], '05': [41, 50], '06': [51, 56], '07': [57, 62] };

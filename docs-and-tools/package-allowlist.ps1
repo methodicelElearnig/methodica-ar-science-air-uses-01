@@ -24,7 +24,7 @@
     Copied 2026-11-11 from methodica-math-percent-07 (itself from percent-05 / ratio-04 / ratio-01 35648a6).
     Copied 2026-11-16 to methodica-science-character-materials-02 from methodica-science-liquid-uses-01.
     Copied 2026-11-26 to methodica-science-temp-volume-01 from character-materials-02.
-    Copied 2026-11-29 to methodica-science-air-uses-01 from temp-volume-01; one change: no applets/
+    Copied 2026-11-29 to methodica-ar-science-air-uses-01 from temp-volume-01; one change: no applets/
     (this unit has none). The notes below are character-materials-02's; here the component folders are
     -01..-07 and nothing else lives at the root but the repo-only index.html, CLAUDE.md and .deckignore.
     It ships unit-css/styles.css and unit-assets/ (fonts, the companion poses, two shared clips, the
@@ -62,7 +62,7 @@ $UnitDirs = @{
 # Inside a component folder: these files, plus everything under assets/.
 $ComponentFiles = @('index.html', 'script.js')
 $ComponentDirs  = @('assets')
-$ComponentGlob  = 'methodica-science-*-[0-9][0-9]'
+$ComponentGlob  = 'methodica-ar-science-*-[0-9][0-9]'   # Arabic twin (24.12.26): the Hebrew glob would match no folder
 
 # ── Hygiene: if any of these turn up INSIDE a package, it is unsafe to upload ──
 $SecretPatterns = @('*key*', '*.ps1', '*.log', '*.py', '*.pptx', 'index_dev.html', 'README.md', 'CLAUDE.md', '.deckignore', '.git*', '_*')

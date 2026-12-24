@@ -1,6 +1,6 @@
 'use strict';
 /* ═══════════════════════════════════════════════════════════════════
-   methodica-science-air-uses-01 - unit behaviour (SCIENCE, האוויר: הרכב, זיהוי גזים ושימושים)
+   methodica-ar-science-air-uses-01 - unit behaviour (SCIENCE, האוויר: הרכב, זיהוי גזים ושימושים)
    Started 03.11.26 from temp-volume-01's shared layer (character-materials-02 /
    liquid-uses-01 lineage + their QA defaults). The cm- helpers kept here are
    GENERIC (scroll set, embedded question, clip playback, pose painting).
@@ -899,7 +899,7 @@ const auDropHint = id => { const h = document.getElementById(id); if (h) h.remov
 
 /* ── deck 4 / 25 · the open hypothesis boxes (template-library HookOpenQuestion: the text
    is kept; deck 4's bubble appears after סיימתי; deck 25's צדקתי? opens on typing) ── */
-const AU_HYP_KEY = 'airuses01_answers';
+const AU_HYP_KEY = 'airuses01_ar_answers';
 const auHyp = (() => { try { return JSON.parse(localStorage.getItem(AU_HYP_KEY)) || {}; } catch (e) { return {}; } })();
 function auHypSave() { try { localStorage.setItem(AU_HYP_KEY, JSON.stringify(auHyp)); } catch (e) {} }
 function auHookInput(n) {
@@ -1542,7 +1542,7 @@ const AU_VIDEO_SRC = 'https://www.youtube-nocookie.com/embed/TmylkZvKzfY?rel=0&m
    its state over postMessage (no API script). If the player never reports (blocked, offline, file://) closing the
    layer opens the button - the screen is never locked for good. */
 let auV46Seen = false, auV46Talks = false;
-try { auV46Seen = sessionStorage.getItem('au-v46-seen') === '1'; } catch (e) {}
+try { auV46Seen = sessionStorage.getItem('au-ar-v46-seen') === '1'; } catch (e) {}
 function auV46Sync() {
   const st = typeof quizState !== 'undefined' && quizState[46];
   const btn = document.getElementById('q46-check');
@@ -1550,7 +1550,7 @@ function auV46Sync() {
 }
 function auV46Done() {
   auV46Seen = true;
-  try { sessionStorage.setItem('au-v46-seen', '1'); } catch (e) {}
+  try { sessionStorage.setItem('au-ar-v46-seen', '1'); } catch (e) {}
   auV46Sync();
   if (typeof onCustomState === 'function') onCustomState();   /* resume: the film ends with no click */
 }
