@@ -13,9 +13,9 @@
        token i = index i of the catalogue pool the bank stands in, zone z = index zones[z] of the
        other pool - indexes, so the S61 card's tooltip markup never meets a text compare
        (drag painters from character-materials-02, on this unit's Retry gate);
-     - a DROPDOWN question is a Kata `matching` (S15: blank i = answers.source[i]) or a
-       `performance` (the S7-9 gas lab, S59: the values in step order) - both shapes are handed
-       over and the catalogue's questionType picks one;
+     - a DROPDOWN question is a Kata `performance` (the S7-9 gas lab, S15 since 22.12.26 (MOE), S59:
+       the values in step order); the `matching` shape is still handed over, the catalogue's
+       questionType picks one;
      - the S30 point hotspot is a `choice` whose options are the .scq-opt points in the markup;
      - the clips are muted illustrations and the two films are static YouTube embeds: no
        played / paused (nothing opts in to xapiWireVideos, no IFrame API - §6.9.1);
@@ -124,10 +124,22 @@ function onQuizHint(screen) {
 }
 
 /* An explicit result for every graded item's 'completed' (xapiItemResult, 20-xapi.js), from
-   XAPI_Q_RESULTS: success = all its questions right, scaled = right / count. */
+   XAPI_Q_RESULTS: success = all its questions right, scaled = right / count - except an item that
+   IS its component's whole promised set (06 and 07: one item, PART_PASS "3 of 4"), whose result is
+   the gate's, the same as the component's (MOE Monday 13741397308, 22.12.26; the rule of
+   materials-uses-01, materials-climate-01 and proportion-01). */
+function _itemIsPartSet(item) {
+  var pass = (typeof PART_PASS !== 'undefined') ? PART_PASS : null;
+  if (!pass || !pass.sets) return false;
+  var setKeys = [].concat.apply([], pass.sets);
+  var own = _partQKeys(true).filter(function (k) { return k.split('/')[0] === item; });
+  return own.length > 0 && setKeys.length === own.length &&
+         setKeys.every(function (k) { return own.indexOf(k) !== -1; });
+}
 var XAPI_ITEM_RESULT = {};
 Object.keys((typeof XAPI_EVAL_ITEMS !== 'undefined') ? XAPI_EVAL_ITEMS : {}).forEach(function (item) {
   XAPI_ITEM_RESULT[item] = function () {
+    if (_itemIsPartSet(item)) return partResult();
     var keys = _partQKeys(true).filter(function (k) { return k.split('/')[0] === item; });
     var n = keys.filter(function (k) { return !!XAPI_Q_RESULTS[k]; }).length;
     return { success: keys.length > 0 && n === keys.length, score: { scaled: keys.length ? n / keys.length : 0 } };

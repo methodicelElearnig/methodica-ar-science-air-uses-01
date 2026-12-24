@@ -17,7 +17,7 @@ var COMPONENT_ID = 1;
 
 var XAPI_COMP_SLUG     = 'methodica-science-air-uses-01-01';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
-var XAPI_METADATA_FILE = '../metadata/methodica-science-air-uses-01-01.json';
+var XAPI_METADATA_FILE = '../metadata/methodica-science-air-uses-01-01.json?v=2026122201';   // ?v= = the pages' (guide §9)
 
 /* ═══════════════════ the catalogue map (metadata/methodica-science-air-uses-01-01.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never
@@ -58,7 +58,7 @@ var XAPI_QMAP = {
   7: ['004', 'q1'],       // performance - three dropdowns, step order
   8: ['004', 'q2'],       // performance
   9: ['004', 'q3'],       // performance
-  15: ['007', 'q1'],      // matching - blank i = answers.source[i]
+  15: ['007', 'q1'],      // performance - three dropdowns, step order
   21: ['010', 'q1'],      // choice
   22: ['011', 'q1']       // matching - one-blank word bank
 };

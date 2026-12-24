@@ -133,6 +133,20 @@ async function passLine(c, rightCount) {
   const need = SETS[c][0];
   R.eq(tag, 'component completed once', done.length, 1);
   R.eq(tag, 'success at ' + rightCount + ' right (need ' + need + ')', done[0] && done[0].result.success, rightCount >= need);
+  /* the items: 06 / 07 are one item = the whole promised set, so its result is the component's
+     (MOE 22.12.26); every other item succeeds only when all its own questions are right */
+  const res = cfg(p, 'XAPI_Q_RESULTS') || {};
+  const got = {}, exp = {};
+  p.loadStmts().filter(s => s.verb === 'completed' && itemOf(objId(s))).forEach(s => {
+    const it = itemOf(objId(s));
+    const keys = [...new Set(Object.values(qmap).map(m => m[0] + '/' + m[1]))].filter(k => k.startsWith(it + '/'));
+    if (!keys.length) return;
+    const n = keys.filter(k => res[k] === true).length;
+    got[it] = [s.result.success, s.result.score && s.result.score.scaled];
+    exp[it] = c === '06' || c === '07' ? [rightCount >= 3, rightCount / 4] : [n === keys.length, n / keys.length];
+  });
+  R.ok(tag, 'graded items completed', Object.keys(got).length > 0);
+  R.eq(tag, 'the item results', got, exp);
   R.eq(tag, 'no console error', p.errors, []);
   p.close();
 }

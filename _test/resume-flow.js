@@ -91,7 +91,7 @@ const place = (n, t, z) => `quizDndPick(${n}, ${t}); quizDndDrop(${n}, ${z});`;
   await scenario('multi-final', '05', `goTo(45); __drive.answer(45,'wrong'); quizCheck(45);`, async (b) => {
     R.ok('multi-final', 's45 finished wrong', b.val('quizState[45].done') === true && b.val('quizState[45].wasCorrect') === false);
   });
-  /* ── dropdowns: 01 s15 (matching, two attempts), the gas lab s7-9 (one attempt) ── */
+  /* ── dropdowns: 01 s15 (two attempts), the gas lab s7-9 (one attempt) ── */
   await scenario('dd-retry', '01', `goTo(15); __drive.answer(15,'wrong'); quizCheck(15);`, async (b) => {
     R.ok('dd-retry', 's15 is on its retry', b.val('quizState[15].attempts') === 1 && b.val('quizState[15].done') === false);
     R.ok('dd-retry', 'the same answer keeps צדקתי? shut', b.val('document.getElementById("q15-check").disabled') === true);
@@ -145,6 +145,11 @@ const place = (n, t, z) => `quizDndPick(${n}, ${t}); quizDndDrop(${n}, ${z});`;
   /* a relaunch is a new tab: the page's own sessionStorage flag is gone, only the document can open the gate */
   await scenario('v46', '05', `goTo(46); __drive.solve(46,'right'); auV46Done(); sessionStorage.removeItem('au-v46-seen');`, async (b) => {
     R.ok('v46', 'the film counts as watched: S46 המשך open', b.val('auV46Seen') === true && b.val('document.getElementById("q46-check").disabled') === false);
+  });
+  /* MOE 08.12.26 (13741455249): the locked המשך says why, on a right and on a wrong final answer */
+  for (const plan of ['right', 'wrong']) await scenario('v46-gate', '05', `sessionStorage.removeItem('au-v46-seen'); goTo(46); __drive.solve(46,'${plan}');`, async (b) => {
+    R.ok('v46-gate', plan + ': המשך shut before the film', b.val('document.getElementById("q46-check").disabled') === true);
+    R.ok('v46-gate', plan + ': the feedback says to watch it to the end', b.val('document.getElementById("q46-feedbox").textContent').includes('للمتابعة، يجب مشاهدة الفيديو حتى نهايته.'));
   });
   /* ── hints ── */
   await scenario('hint', '02', `goTo(27); __drive.answer(27,'wrong'); quizCheck(27); quizOpenHint(27); quizCloseHint();`, async (b) => {

@@ -36,7 +36,7 @@ Nothing in any sibling project was changed.
   bank stands in, zone z is `zones[z]` of the other pool. No on-screen text is compared, so the S61 card whose
   phrase carries a tooltip, and the S33 picture cards, report the catalogue's strings byte for byte.
   `verify-metadata.js` holds each bank to its pool and the code's right board to `correctAnswers`.
-- **Dropdowns** hand over both shapes; the catalogue's type picks: S15 `matching` (blank i = `answers.source[i]`),
+- **Dropdowns** hand over both shapes; the catalogue's type picks: S15 (since 2026-12-22, MOE),
   the S7-9 gas lab and S59 `performance` (the values in step order).
 - **S30** (point on the picture) is a `choice` whose options are the points in the markup, in order.
 - **The open hypotheses** (S1, S17) have no Kata question and report nothing (§6.3c rule 8).
@@ -75,11 +75,11 @@ relaunch (a new tab) reads.
 | Suite | Result |
 |---|---|
 | `verify-assets.js` | 590/590 |
-| `verify-metadata.js` | 468/0, no wording notes |
-| `verify-report.js` | 987/0 (resume on; 984/0 with resume off) |
-| `resume-flow.js` | 190/0 |
+| `verify-metadata.js` | 457/0, no wording notes (2026-12-22) |
+| `verify-report.js` | 1004/0 (2026-12-22, resume on) |
+| `resume-flow.js` | 210/0 (2026-12-22) |
 | `write-guard.js` | 99/0 |
-| `mutations.js` | 36 mutations (20 reporting, 16 resume), all caught |
+| `mutations.js` | 40 mutations (22 reporting, 18 resume) |
 
 Real Chrome, local stub: a wrong drag on S25 and a reload land on S25 with the cards, ✗ / ✓ and the retry line,
 צדקתי? shut, nothing reported twice.
