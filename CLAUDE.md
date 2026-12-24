@@ -30,8 +30,8 @@ Same code, behaviour, screens (0-62) and seven components as Hebrew; every text 
 - **Kata:** `docs-and-tools/send-metadata.ps1` sends the 7 components + 31 items as DRAFTS into the Hebrew unit and never writes
   the unit; `-Publish` throws. Never add Arab sectors (MOE adds them). The unit's `ar` title is a separate title-only PATCH
   (full `{he, ar}` object), on the user's word. Key: only through `KATA_API_KEY`, for a single command; never copy it here.
-- **Hebrew sender trap:** the Hebrew repo's `send-metadata.ps1` has `$UnitTitleAr = $null` and sends its own `targetSectors`; a Hebrew
-  re-send could remove the Arabic title and the Arab sectors. Check its `-DryRun` first.
+- **Hebrew sender:** fixed in the Hebrew repo's PR #10 (24.12.2026): it sends the `ar` title, and an update no longer sends
+  `targetSectors`. An older copy still deletes the Arabic title: pull its main and check `-DryRun` before a Hebrew re-send.
 - **Metadata:** once sent, Kata is the source of truth. Patterns: `python -I docs-and-tools/patterns-by-rule.py check|write`.
 - **Cache-busting:** one `?v=` on every code reference in all seven pages AND on `XAPI_METADATA_FILE`, bumped together with any
   code or metadata change. Media changed after the first deployment gets a new file name.
