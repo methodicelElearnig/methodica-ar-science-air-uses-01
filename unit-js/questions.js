@@ -127,8 +127,8 @@ const AU_CH = i => ({ group: 'c05', index: i, total: 5 });
 /* components 06-07 (deck 64-76): the two peak questions - no stepper (notes "שאלת שיא: אין סרגל
    שאלות"), the last part of each ends on סיימתי. The altitude table is ONE source (deck 73 / 76);
    deck 75 shows its own variant with the added ** row. */
-const AU_ALT_ROWS = [['0 م (شاطئ البحر)', '20.9%', '1.23'], ['2,000', '20.9%', '1.01'], ['3,500', '20.9%', '0.86'], ['5,000', '20.9%', '0.74']];
-const auAltTable = (cls, head0 = 'الارتفاع', rows = AU_ALT_ROWS) => `<table class="car-table au-alt-table ${cls}">
+const AU_ALT_ROWS = [['0 (شاطئ البحر)', '20.9%', '1.23'], ['2,000', '20.9%', '1.01'], ['3,500', '20.9%', '0.86'], ['5,000', '20.9%', '0.74']];
+const auAltTable = (cls, head0 = 'الارتفاع <br>(متر)', rows = AU_ALT_ROWS) => `<table class="car-table au-alt-table ${cls}">
       <thead><tr><th>${head0}</th><th>الأكسجين <br>(بالنسبة المئوية)</th><th>كثافة الهواء <br>(غرام لكل لتر)</th></tr></thead>
       <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
     </table>`;
@@ -643,12 +643,12 @@ const QUESTIONS = [
       { id: 'd', html: 'يسعى العلم إلى إنتاج معرفة جديدة عن العالم، وتسعى التكنولوجيا<br>إلى فحص ما إذا كانت هذه المعرفة صحيحة فعلًا' },
     ],
     correct: 'a',
-    content: `<img loading="lazy" class="au-pq-img" src="assets/img/extinguisher-test.jpg" alt="طفّاية مكتوب عليها «طفّاية حريق» ترشّ على نار في منشأة اختبار؛ بجانبها شاشة تعرض 142، ولوح كتابة وحاسوب محمول عليه رسوم بيانية." data-no-zoom>`,
+    content: `<img loading="lazy" class="au-pq-img" src="assets/img/extinguisher-test.jpg" alt="طفّاية مكتوب عليها «طفّاية حريق» ترشّ على نار في منشأة اختبار؛ بجانبها شاشة تعرض 14.2، ولوح كتابة وحاسوب محمول عليه رسوم بيانية." data-no-zoom>`,
     maxAttempts: 2, hintPolicy: 'none',
     fb: {
       retry: 'هذا خطأ، حاولوا مرة أخرى!',
-      correct: { title: 'الإجابة صحيحة.', body: `<p><a href="#" class="au-fb-link" onclick="auVideoPopOpen(); return false;">اضغطوا هنا</a> لمشاهدة فيديو توضيحي.</p>` },
-      wrong: { title: 'الإجابة غير صحيحة.', body: `<p><a href="#" class="au-fb-link" onclick="auVideoPopOpen(); return false;">اضغطوا هنا</a> لمشاهدة فيديو توضيحي.</p>` },
+      correct: { title: 'الإجابة صحيحة.', body: `<p><a href="#" class="au-fb-link" onclick="auVideoPopOpen(); return false;">اضغطوا هنا</a> لمشاهدة فيديو توضيحي.</p><p><strong>للمتابعة، يجب مشاهدة الفيديو حتى نهايته.</strong></p>` },
+      wrong: { title: 'الإجابة غير صحيحة.', body: `<p><a href="#" class="au-fb-link" onclick="auVideoPopOpen(); return false;">اضغطوا هنا</a> لمشاهدة فيديو توضيحي.</p><p><strong>للمتابعة، يجب مشاهدة الفيديو حتى نهايته.</strong></p>` },
     },
   },
   {

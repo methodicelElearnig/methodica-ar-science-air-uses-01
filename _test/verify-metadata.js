@@ -11,8 +11,7 @@
      - the answer shapes the response layer relies on:
          choice      - the options (q.options, or S30's points in the markup) in the catalogue's
                        answers order, the key = correctAnswers;
-         matching    - a dropdown: blank i = answers.source[i], its key = that source's target, its
-                       pool within answers.target; a drag (XAPI_DND): the bank = the catalogue pool
+         matching    - a drag (XAPI_DND): the bank = the catalogue pool
                        named by `tokens`, in order, and the code's right board = correctAnswers;
          performance - one dropdown per step, in step order, key = the step's response, pool holds it;
          sequencing  - the bank = answers in order, the right order = correctAnswers;
@@ -91,13 +90,8 @@ const SEP = '[,]', PAIR = '[.]';
         R.eq(tag, n + ' key = correctAnswers', keyTexts, kq.correctAnswers);
         right = keyTexts.join(SEP);
       } else if (t === 'matching' && q.type === 'dropdown') {
-        R.eq(tag, n + ' one blank per source', q.blanks.length, kq.answers.source.length);
-        q.blanks.forEach((bl, i) => {
-          const ca = kq.correctAnswers.find(x => x.source === kq.answers.source[i]);
-          R.eq(tag, n + ' blank ' + i + ' key = its source\'s target', bl.correct, ca && ca.target);
-          bl.pool.forEach(v => R.ok(tag, n + ' blank ' + i + ' option "' + v + '" is a catalogue target', kq.answers.target.includes(v)));
-        });
-        right = q.blanks.map((bl, i) => kq.answers.source[i] + PAIR + bl.correct).join(SEP);
+        /* MOE 08.12.26 (Monday 13741411149): several dropdowns in one question = performance */
+        R.ok(tag, n + ' a dropdown question is performance, not matching', false);
       } else if (t === 'matching' && q.type === 'dnd') {
         const d = dndCfg[n];
         R.ok(tag, n + ' drag question has an XAPI_DND entry with zones', !!d && Array.isArray(d.zones), JSON.stringify(d));

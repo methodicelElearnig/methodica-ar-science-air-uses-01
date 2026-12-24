@@ -18,7 +18,7 @@ opens the explainer film in a popup.
 | 01 | 5-9 | 004 the gas lab | 7 → q1, 8 → q2, 9 → q3 performance (three dropdowns each: `step[.]response`) |
 | 01 | 10 | 005 the results table | — |
 | 01 | 11-13 | 006 when to trust a test (roadmap, video, scratch cards) | — |
-| 01 | 14-16 | 007 back to the cave | 15 → q1 matching (three dropdowns) |
+| 01 | 14-16 | 007 back to the cave | 15 → q1 performance (three dropdowns; was matching until 2026-12-22, MOE) |
 | 01 | 17, 18 | 008 air at altitude (S17 open hypothesis, not graded) | — |
 | 01 | 19 | 009 what we found | — |
 | 01 | 20, 21 | 010 warm-up 1 | 21 → q1 choice |
@@ -57,6 +57,9 @@ Each from the promise on the component's first screen (guide §6.4: a promised g
 | 05 | s41 "5 שאלות מתקדמות" (no pass mark) | success at 60 % of 5 (MOE 2026-10-08, as temp-volume-01 04) |
 | 06 | s51 "יש בה 4 סעיפים. עליכם להצליח ב-3 לפחות." | success = 3 of 4 |
 | 07 | s57, same | success = 3 of 4 |
+
+An item's own `completed` is success true only when all its questions are right. The exception is 06 and 07, where the
+one item holds the component's whole promised set: it sends the component's result (`_itemIsPartSet`, MOE 2026-12-22).
 
 ## Response shapes
 
