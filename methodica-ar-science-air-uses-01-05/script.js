@@ -17,7 +17,7 @@ var COMPONENT_ID = 5;
 
 var XAPI_COMP_SLUG     = 'methodica-ar-science-air-uses-01-05';
 var XAPI_COMP_ID       = XAPI_ID_PREFIX + XAPI_COMP_SLUG + '/';     // must equal metadata `id`
-var XAPI_METADATA_FILE = '../metadata/methodica-ar-science-air-uses-01-05.json?v=2026122402ar';   // ?v= = the pages' (guide §9)
+var XAPI_METADATA_FILE = '../metadata/methodica-ar-science-air-uses-01-05.json?v=2026122801ar';   // ?v= = the pages' (guide §9)
 
 /* ═══════════════════ the catalogue map (metadata/methodica-ar-science-air-uses-01-05.json) ═══════════════════
    Read by the platform layer (../unit-js/20-xapi.js, 70-platform.js) at CALL time. `var`, never
@@ -53,6 +53,9 @@ var XAPI_QMAP = {
 
 /* the items that ask a graded question */
 var XAPI_EVAL_ITEMS = { '001': 1, '002': 1, '003': 1, '004': 1, '005': 1 };
+
+/* the S46 explainer popup (YouTube) reports played / paused on this item */
+var XAPI_POPUP_VIDEO_ITEM = '004';
 
 var XAPI_DND = {
   44: { tokens: 'source', zones: [0, 0, 0, 1, 1] },

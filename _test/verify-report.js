@@ -14,7 +14,7 @@
    Copied from methodica-science-temp-volume-01 (2026-11-29) and re-derived for this unit.
 
      NODE_PATH=%TEMP%/lomda-test-tf/node_modules node _test/verify-report.js [group,group]
-   groups: walk, pass, stop, hint, back, names */
+   groups: walk, pass, stop, hint, back, video, names */
 'use strict';
 const H = require('./harness');
 const DRIVE = require('./drive');
@@ -203,6 +203,40 @@ async function back() {
   p.close();
 }
 
+/* YouTube: a stand-in IFrame API (the harness serves no network). S0's film reports played / paused
+   on 01-001; leaving S0 while it plays closes the 'played'; the S46 popup reports on 05-004, its close
+   closes an open 'played' and leaves a fresh element for the next opening. */
+const FAKE_YT = [
+  'window.YT = { PlayerState: { PLAYING: 1, PAUSED: 2, ENDED: 0, BUFFERING: 3 }, __players: [],',
+  '  Player: function (el, o) { this.el = el; this.o = o; this.t = 0; this.getCurrentTime = function () { return this.t; };',
+  '    this.stopVideo = function () {}; this.fire = function (d) { this.o.events.onStateChange({ target: this, data: d }); };',
+  '    YT.__players.push(this); } };'].join('\n');
+async function video() {
+  const T = /^(played|paused)$/;
+  const launch = '(function (s) { return /enablejsapi=1/.test(s) && /[?&]origin=/.test(s) && !/registration|endpoint|auth|slxapi|forigin/.test(s); })';
+  const p = await bootDriven('01', { beforeParse: w => { w.eval(FAKE_YT); } });
+  R.eq('01:video', 'one player wired, on S0 (item 001)', p.json('YT.__players.map(function (x) { return x.el.getAttribute("data-yt-item"); })'), ['001']);
+  R.ok('01:video', 'the S0 src carries enablejsapi, origin and nothing from the launch URL', p.val(launch + '(document.getElementById("s0-yt").getAttribute("src"))') === true, p.val('document.getElementById("s0-yt").getAttribute("src")'));
+  p.exec('goTo(0); var P = YT.__players[0]; P.t = 3; P.fire(1); P.fire(3); P.fire(1); P.t = 9; P.fire(2); P.fire(2); P.fire(1); P.fire(0); P.fire(2); P.fire(1); goTo(1);');
+  const v = p.loadStmts().filter(s => T.test(s.verb));
+  R.eq('01:video', 'start, seek, pause, end, replay, leave: no orphan', v.map(s => s.verb), ['played', 'paused', 'played', 'played', 'paused']);
+  R.ok('01:video', 'all on item 001', v.length > 0 && v.every(s => itemOf(objId(s)) === '001'), JSON.stringify(v.map(objId)));
+  R.eq('01:video', 'the time in seconds is carried', v.slice(0, 2).map(s => s.opts && s.opts.time), [3, 9]);
+  R.eq('01:video', 'no console error', p.errors, []);
+  p.close();
+  const q = await bootDriven('05', { beforeParse: w => { w.eval(FAKE_YT); } });
+  q.exec('goTo(46); auVideoPopOpen(); window.__src1 = document.querySelector("#au-video-popup iframe").getAttribute("src"); YT.__players[0].fire(1); auVideoPopClose();');
+  R.ok('05:video', 'the popup src carries enablejsapi, origin and nothing from the launch URL', q.val(launch + '(window.__src1 || "")') === true, q.val('window.__src1'));
+  q.exec('auVideoPopOpen(); YT.__players[1].fire(1); YT.__players[1].fire(2); auVideoPopClose(); auVideoPopClose();');
+  const w2 = q.loadStmts().filter(s => T.test(s.verb));
+  R.eq('05:video', 'two openings: played, paused (the close), played, paused', w2.map(s => s.verb), ['played', 'paused', 'played', 'paused']);
+  R.ok('05:video', 'all on item 004', w2.length > 0 && w2.every(s => itemOf(objId(s)) === '004'), JSON.stringify(w2.map(objId)));
+  R.eq('05:video', 'a fresh player per opening', q.val('YT.__players.length'), 2);
+  R.eq('05:video', 'the popup is closed and holds no src', q.val('document.querySelector("#au-video-popup iframe").hasAttribute("src")'), false);
+  R.eq('05:video', 'no console error', q.errors, []);
+  q.close();
+}
+
 /* no top-level identifier declared in two shared files (the platform files and the engine share
    one global scope) */
 function names() {
@@ -225,6 +259,7 @@ function names() {
   if (want('stop')) await stopOne();
   if (want('hint')) await hints();
   if (want('back')) await back();
+  if (want('video')) await video();
   if (want('names')) names();
   R.done();
 })();

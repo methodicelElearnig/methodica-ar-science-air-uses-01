@@ -17,8 +17,8 @@
        the values in step order); the `matching` shape is still handed over, the catalogue's
        questionType picks one;
      - the S30 point hotspot is a `choice` whose options are the .scq-opt points in the markup;
-     - the clips are muted illustrations and the two films are static YouTube embeds: no
-       played / paused (nothing opts in to xapiWireVideos, no IFrame API - §6.9.1);
+     - the clips are muted illustrations and report nothing; the two YouTube films (S0, the S46
+       popup) report played / paused on their item (the YouTube section below);
      - this unit keeps its own Retry gate (quiz-engine.js quizSetCheck / st.lastWrongSig).
 
    Definition-only. Seams it reads (each component's script.js):
@@ -26,7 +26,8 @@
    Seams it provides: partExit, partResult, stopBlocks, endComponentAtStop, stopButton,
      lastScreenButton, capturePartPayload, applyResumeVars, applyResumeDom, restoreScreenUI,
      repaintScreen, applyExecutionState, onQuizAnswered, onQuizCommitted, onQuizHint,
-     initQuizFieldSaves, onCustomState, partBoot.
+     initQuizFieldSaves, onCustomState, ytLeave, ytPopupSrc, onExplainerOpen,
+     onExplainerClose, partBoot.
    Design: Documentation/reporting-and-resume/ADDING-REPORTING-AND-RESUME.md; unit notes in
    docs-and-tools/REPORTING-RESUME.md.
    ═══════════════════════════════════════════════════════════════════ */
@@ -627,11 +628,117 @@ function initQuizFieldSaves() {
 }
 function onCustomState() { scheduleResumeSave(); }
 
+/* ═══════════════════ YouTube: played / paused (MOE, 27.12.26) ═══════════════════
+   Ported from methodica-ar-math-intro-func-03 (guide §6.9.1-2), the same engine family.
+   S0 (component 01, item 001): the iframe is in the markup with a fixed youtube-nocookie URL,
+   enablejsapi=1 and data-yt-item="001". ytApplyOrigin adds origin=location.ORIGIN only (never
+   location.href: the launch URL carries the reporting token). ytWirePlayers attaches YT.Player to the
+   FINISHED element with no videoId / playerVars, so the API never rebuilds it or appends `forigin`.
+   unit.js auYtStop stops it on leaving the screen (ytLeave closes an open 'played' first).
+   S46 (component 05, item XAPI_POPUP_VIDEO_ITEM = '004'): the explainer popup. unit.js sets its src
+   on open; onExplainerOpen attaches the player; onExplainerClose closes an open 'played' and swaps in
+   a clean iframe, so every opening gets a fresh player. The watch gate (auV46*) stays in unit.js. */
+var YT_API_SRC = 'https://www.youtube.com/iframe_api';
+function _ytOrigin() {
+  return /^https?:$/.test(window.location.protocol) ? 'origin=' + encodeURIComponent(window.location.origin) : '';
+}
+function _ytWire(f, item) {
+  if (f.__ytPlayer || !window.YT || !YT.Player) return;
+  var title = f.getAttribute('title');
+  try {
+    f.__ytPlayer = new YT.Player(f, { events: {
+      onReady: function () { try { if (title) f.setAttribute('title', title); } catch (_) {} },
+      onStateChange: function (e) {
+        try { xapiYouTubeState(e, item); } catch (_) {}
+        try { if (title && f.getAttribute('title') !== title) f.setAttribute('title', title); } catch (_) {}
+      } } });
+  } catch (e) { console.error('[youtube] attach', e); }
+}
+/* Load the IFrame API once; run cb when it is ready (at once if it already is). */
+function _ytApi(cb) {
+  if (window.YT && YT.Player) { cb(); return; }
+  var prev = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function () {
+    if (typeof prev === 'function') { try { prev(); } catch (e) {} }
+    cb();
+  };
+  if (!document.querySelector('script[src="' + YT_API_SRC + '"]')) {
+    var s = document.createElement('script');
+    s.src = YT_API_SRC;
+    s.onerror = function () { console.warn('[youtube] iframe API unavailable - the video plays, not reported'); };
+    document.head.appendChild(s);
+  }
+}
+function ytWirePlayers() {
+  var frames = document.querySelectorAll('iframe[data-yt-item]');
+  /* component 05: the API is fetched at boot, so S46's popup player is wired before its frame loads */
+  if (!frames.length && !_popupItem()) return;
+  _ytApi(function () { frames.forEach(function (f) { _ytWire(f, f.getAttribute('data-yt-item')); }); });
+}
+/* Stop a WIRED player on leaving its screen. */
+function ytLeave(f) {
+  var p = f && f.__ytPlayer;
+  if (!p) return false;
+  if (typeof p.stopVideo !== 'function') {
+    try {
+      if (f.contentWindow) f.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), 'https://www.youtube-nocookie.com');
+    } catch (e) {}
+    return true;
+  }
+  try {
+    if (p.__xapiPlaying && window.YT && YT.PlayerState) xapiYouTubeState({ target: p, data: YT.PlayerState.PAUSED }, f.getAttribute('data-yt-item'));
+    p.__xapiPlaying = false;
+    p.stopVideo();
+  } catch (e) { console.error('[youtube] leave', e); }
+  return true;
+}
+function ytApplyOrigin() {
+  var o = _ytOrigin();
+  if (!o) return;   // file:// has origin "null" - YouTube rejects it
+  document.querySelectorAll('iframe[data-yt-item]').forEach(function (f) {
+    var s = f.getAttribute('src');
+    if (!s || /[?&]origin=/.test(s) || !/youtube-nocookie\.com\/embed\//.test(s)) return;
+    f.setAttribute('src', s + (s.indexOf('?') < 0 ? '?' : '&') + o);
+  });
+}
+
+/* the popup's URL (unit.js AU_VIDEO_SRC) with the API parameters - only where it is reported */
+function _popupItem() { return (typeof XAPI_POPUP_VIDEO_ITEM !== 'undefined' && XAPI_POPUP_VIDEO_ITEM) || null; }
+function ytPopupSrc(src) {
+  var o = _ytOrigin();   /* AU_VIDEO_SRC already carries enablejsapi=1 */
+  if (!_popupItem() || !src || !o || /[?&]origin=/.test(src)) return src;
+  return src + (src.indexOf('?') < 0 ? '?' : '&') + o;
+}
+function onExplainerOpen(f) {
+  var item = _popupItem();
+  if (!item || !f) return;
+  f.setAttribute('data-yt-popup', item);
+  _ytApi(function () { if (f.isConnected && f.getAttribute('src')) _ytWire(f, item); });
+}
+function onExplainerClose(f) {
+  if (!f || !f.__ytPlayer) return;
+  var p = f.__ytPlayer, item = f.getAttribute('data-yt-popup');
+  try {
+    if (p.__xapiPlaying && window.YT && YT.PlayerState) xapiYouTubeState({ target: p, data: YT.PlayerState.PAUSED }, item);
+    p.__xapiPlaying = false;
+  } catch (e) { console.error('[youtube] popup close', e); }
+  /* a clean element for the next opening; unit.js then clears the old one's src (it is detached) */
+  try {
+    var fresh = document.createElement('iframe');
+    ['id', 'title', 'allowfullscreen', 'allow', 'referrerpolicy', 'class'].forEach(function (a) {
+      if (f.hasAttribute(a)) fresh.setAttribute(a, f.getAttribute(a));
+    });
+    if (f.parentNode) f.parentNode.replaceChild(fresh, f);
+  } catch (e) { console.error('[youtube] popup swap', e); }
+}
+
 /* The part's own boot, called once from 90-boot.js (was engine.js's DOMContentLoaded block):
    build the question screens, scale, land. */
 function partBoot() {
   if (typeof quizBuildScreens === 'function') quizBuildScreens();
   scaleApp();
+  try { ytApplyOrigin(); } catch (e) { console.error('[boot] ytApplyOrigin', e); }
   /* NOT a hard goTo(0): goTo() treats n < PART_FIRST as leaving the component. */
   goTo(firstScreen());
+  try { ytWirePlayers(); } catch (e) { console.error('[boot] ytWirePlayers', e); }
 }
