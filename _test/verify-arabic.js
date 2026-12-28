@@ -84,7 +84,6 @@ const stripHtml = (s) => s.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g
     '02/assets/img/lab-extinguisher.jpg',
     '03/assets/img/coffee-bag.jpg',
     '03/assets/img/product-chips.jpg',
-    '05/assets/img/extinguisher-test.jpg',
     '05/assets/img/jars-air-nitrogen.jpg',
     '06/assets/audio/narration-s52.mp3',
     '06/assets/img/snack-bag-open.jpg',
