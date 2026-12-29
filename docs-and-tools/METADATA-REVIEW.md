@@ -61,5 +61,5 @@ The last three bot-text errors exist in the Hebrew unit too; reported, not chang
 | 07-001/q4 | choice | دُحضت الفرضية: تبقى نسبة الأكسجين ثابتة. لكن الهواء يصبح أقل كثافة، ولذلك يدخل في كل نفَس عدد أقل من جسيمات الأكسجين | ההשערה הופרכה: אחוז החמצן נשאר קבוע, אך האוויר נעשה דליל יותר ולכן בכל נשימה יש פחות חמצן |
 
 ## 28.12.2026 (MOE, Monday)
-- 02-003 `informationToBot`, common mistakes: "לחשוב שהקיסם נכבה כי החמצן אזל בצנצנת ב" -> "לחשוב שהחמצן אזל בצנצנת א, כי הלהבה מעידה על כך", as the wrong option on S26 says. Same fix in Hebrew. Not sent to Kata yet.
-- 01-002, 01-006, 01-008 `mediaFormat`: "text" -> "interactive-content" (pie chart clicks; film + scratch cards; hypothesis box + film). This overrides the "as in Kata" values of 24.12.2026 above. Hebrew and Kata still say "text". Not sent to Kata yet.
+- 02-003 `informationToBot`, common mistakes: "לחשוב שהקיסם נכבה כי החמצן אזל בצנצנת ב" -> "לחשוב שהחמצן אזל בצנצנת א, כי הלהבה מעידה על כך", as the wrong option on S26 says. Same fix in Hebrew. Sent to Kata in both languages, 29.12.2026.
+- 01-002, 01-006, 01-008 `mediaFormat`: "text" -> "interactive-content" (pie chart clicks; film + scratch cards; hypothesis box + film). This overrides the "as in Kata" values of 24.12.2026 above. Hebrew still says "text". Sent to Kata, 29.12.2026.
