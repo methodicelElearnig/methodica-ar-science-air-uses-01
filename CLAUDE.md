@@ -6,7 +6,7 @@ Same code, behaviour, screens (0-62) and seven components as Hebrew; every text 
 
 ## Twin status (24.12.2026)
 - **Source:** built from Hebrew `cd4bc23` (29.11.2026). Ported since: `85130a3`, `ee294af` (MOE fixes of 22.12), and the
-  `mediaFormat` values of `9590a9b`. Not ported: the Hebrew-only respelling "הייתה".
+  `mediaFormat` values of `9590a9b` (01-002, 006, 008 are `interactive-content` in Arabic since 28.12.2026, MOE). Not ported: the Hebrew-only respelling "הייתה".
 - **Metadata:** supplied by the user on 24.12.2026; every change to it is in `docs-and-tools/METADATA-REVIEW.md`.
 - State, open points and next steps: `../../STATUS.md`.
 
@@ -38,7 +38,8 @@ Same code, behaviour, screens (0-62) and seven components as Hebrew; every text 
 - Uploads, Kata sends and the unit title: only on the user's explicit word, each one separately.
 
 ## Known exceptions
-- S46 `extinguisher-test.jpg`: blurred Hebrew-like marks in the background, the same as in Hebrew. Kept, user's decision 24.12.2026.
+- S46 picture: `extinguisher-test-ar2.jpg` since 28.12.2026 (MOE): GPT label with pictograms only + an Arabic title, no axis captions on the laptop. Arabic only; Hebrew keeps `extinguisher-test.jpg`.
+- S46 film `TmylkZvKzfY`: the captions inside the film are still Hebrew (MOE, 27.12.2026). Needs an Arabic film id.
 - Body font is Calibri (Carlito, Arial), as in the other Arabic twins, not Noto Sans Arabic.
 
 ## Inherited from Hebrew

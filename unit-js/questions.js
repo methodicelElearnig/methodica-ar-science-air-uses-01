@@ -643,7 +643,7 @@ const QUESTIONS = [
       { id: 'd', html: 'يسعى العلم إلى إنتاج معرفة جديدة عن العالم، وتسعى التكنولوجيا<br>إلى فحص ما إذا كانت هذه المعرفة صحيحة فعلًا' },
     ],
     correct: 'a',
-    content: `<img loading="lazy" class="au-pq-img" src="assets/img/extinguisher-test.jpg" alt="طفّاية مكتوب عليها «طفّاية حريق» ترشّ على نار في منشأة اختبار؛ بجانبها شاشة تعرض 14.2، ولوح كتابة وحاسوب محمول عليه رسوم بيانية." data-no-zoom>`,
+    content: `<img loading="lazy" class="au-pq-img" src="assets/img/extinguisher-test-ar2.jpg" alt="طفّاية مكتوب عليها «طفّاية حريق» ترشّ على نار في منشأة اختبار؛ بجانبها شاشة تعرض 14.2، ولوح كتابة وحاسوب محمول عليه رسوم بيانية." data-no-zoom>`,
     maxAttempts: 2, hintPolicy: 'none',
     fb: {
       retry: 'هذا خطأ، حاولوا مرة أخرى!',

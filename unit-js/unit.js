@@ -867,6 +867,8 @@ function auYtStop(n) {
     if (f.closest('[data-screen="' + n + '"]')) { f.dataset.shown = '1'; return; }   /* its screen is on: may play */
     if (f.dataset.shown !== '1') return;                                           /* never shown: nothing to stop */
     f.dataset.shown = '';
+    /* platform layer: a wired player is stopped in place (an open 'played' gets its 'paused' first) */
+    if (typeof ytLeave === 'function' && ytLeave(f)) return;
     f.src = f.src;                                                                  /* reload = stop */
   });
 }
@@ -1577,9 +1579,13 @@ function auVideoPopEl() {
   document.getElementById('app').appendChild(ov);
   ov.addEventListener('click', e => { if (e.target === ov) auVideoPopClose(); });
   /* goTo hides it with .hidden - drop the player then too */
-  new MutationObserver(() => { if (ov.classList.contains('hidden')) { const f = ov.querySelector('iframe'); if (f.src) f.removeAttribute('src'); } })
+  new MutationObserver(() => { if (ov.classList.contains('hidden')) { const f = ov.querySelector('iframe'); auVideoPopLeave(f); if (f.src) f.removeAttribute('src'); } })
     .observe(ov, { attributes: true, attributeFilter: ['class'] });
   return ov;
+}
+/* platform layer (70-platform.js): an open 'played' is closed with its 'paused' before the player goes */
+function auVideoPopLeave(f) {
+  if (f && typeof onExplainerClose === 'function') { try { onExplainerClose(f); } catch (e) { console.error('[xAPI] explainer close', e); } }
 }
 function auVideoPopOpen() {
   const ov = auVideoPopEl();
@@ -1587,20 +1593,22 @@ function auVideoPopOpen() {
   if (!fr.dataset.auWired) {
     fr.dataset.auWired = '1';
     fr.addEventListener('load', () => {
-      if (!fr.src) return;
+      if (!fr.src || fr.__ytPlayer) return;   /* a wired YT.Player does this handshake itself; the listener above hears its messages */
       const say = o => { try { fr.contentWindow.postMessage(JSON.stringify(o), '*'); } catch (e) {} };
       say({ event: 'listening', id: 'au46', channel: 'widget' });
       say({ event: 'command', func: 'addEventListener', args: ['onStateChange'], id: 'au46', channel: 'widget' });
     });
   }
   auV46Talks = false;
-  fr.src = AU_VIDEO_SRC;
+  fr.src = (typeof ytPopupSrc === 'function') ? ytPopupSrc(AU_VIDEO_SRC) : AU_VIDEO_SRC;
+  if (typeof onExplainerOpen === 'function') { try { onExplainerOpen(fr); } catch (e) { console.error('[xAPI] explainer open', e); } }
   ov.classList.remove('hidden');
   ov.querySelector('.au-vp-close').focus();
 }
 function auVideoPopClose() {
   const ov = document.getElementById('au-video-popup');
   if (!ov) return;
+  auVideoPopLeave(ov.querySelector('iframe'));
   ov.classList.add('hidden');
   if (!auV46Talks) auV46Done();
   const link = document.querySelector('#q46 .au-fb-link');
